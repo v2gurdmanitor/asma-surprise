@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>پنل مدیریت ❤️</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #09070a;
+      color: white;
+    }
+
+    .container {
+      width: min(94%, 900px);
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #151217;
+      color: white;
+      font-family: inherit;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 12px;
+      background: #ff4778;
+      color: white;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .logout {
+      background: #333;
+    }
+
+    .item {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 15px;
+      line-height: 2;
+    }
+
+    .label {
+      color: #ff8eae;
+    }
+
+    .map {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #ff4778;
+      color: white;
+      text-decoration: none;
+    }
+
+    #status {
+      margin-top: 12px;
+      color: #aaa;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="loginBox" class="box">
+
+    <h1>🔐 پنل خصوصی</h1>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="ایمیل"
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="رمز عبور"
+    >
+
+    <button onclick="login()">
+      ورود
+    </button>
+
+    <div id="status"></div>
+
+  </div>
+
+
+  <div id="panel" style="display:none">
+
+    <div class="box">
+
+      <h1>📍 درخواست‌ها</h1>
+
+      <button
+        class="logout"
+        onclick="logout()">
+        خروج
+      </button>
+
+    </div>
+
+    <div id="requests">
+      در حال دریافت اطلاعات...
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const SUPABASE_URL =
+  "https://uccavlkbjdynkwguqsbq.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_qY1451Z7GdCE-dth_cl8uw_D7BNSyoC";
+
+const supabaseClient =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+
+async function login() {
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const status =
+    document.getElementById("status");
+
+
+  if (!email || !password) {
+
+    status.textContent =
+      "ایمیل و رمز عبور را وارد کن.";
+
+    return;
+  }
+
+
+  status.textContent =
+    "در حال ورود...";
+
+
+  const { error } =
+    await supabaseClient.auth.signInWithPassword({
+
+      email: email,
+
+      password: password
+
+    });
+
+
+  if (error) {
+
+    status.textContent =
+      "ایمیل یا رمز عبور اشتباه است.";
+
+    return;
+  }
+
+
+  document.getElementById("loginBox")
+    .style.display = "none";
+
+  document.getElementById("panel")
+    .style.display = "block";
+
+
+  loadRequests();
+}
+
+
+async function loadRequests() {
+
+  const container =
+    document.getElementById("requests");
+
+
+  const { data, error } =
+    await supabaseClient
+      .from("surprise_requests")
+      .select("*")
+      .order("created_at", {
+        ascending: false
+      });
+
+
+  if (error) {
+
+    console.error(error);
+
+    container.innerHTML =
+      "<div class='item'>دسترسی به اطلاعات امکان‌پذیر نیست.</div>";
+
+    return;
+  }
+
+
+  if (!data || data.length === 0) {
+
+    container.innerHTML =
+      "<div class='item'>هنوز اطلاعاتی ثبت نشده.</div>";
+
+    return;
+  }
+
+
+  container.innerHTML = "";
+
+
+  data.forEach(item => {
+
+    const div =
+      document.createElement("div");
+
+    div.className = "item";
+
+
+    let locationHTML =
+      "<span style='color:#777'>موقعیت ثبت نشده</span>";
+
+
+    if (
+      item.latitude !== null &&
+      item.longitude !== null
+    ) {
+
+      const lat =
+        item.latitude;
+
+      const lng =
+        item.longitude;
+
+
+      const mapURL =
+        `https://www.google.com/maps?q=${lat},${lng}`;
+
+
+      locationHTML = `
+        <div>
+          <span class="label">
+            📍 موقعیت:
+          </span>
+
+          ${lat}, ${lng}
+
+          <br>
+
+          <a
+            class="map"
+            href="${mapURL}"
+            target="_blank">
+            باز کردن روی نقشه
+          </a>
+        </div>
+      `;
+    }
+
+
+    div.innerHTML = `
+
+      <div>
+        <span class="label">
+          📝 آدرس:
+        </span>
+
+        ${escapeHTML(item.address || "ثبت نشده")}
+      </div>
+
+      <div>
+        <span class="label">
+          📞 شماره:
+        </span>
+
+        ${escapeHTML(item.phone || "ثبت نشده")}
+      </div>
+
+      <div>
+        ${locationHTML}
+      </div>
+
+      <div style="color:#777;font-size:11px;margin-top:10px">
+        ${new Date(item.created_at).toLocaleString("fa-IR")}
+      </div>
+
+    `;
+
+
+    container.appendChild(div);
+
+  });
+
+}
+
+
+function escapeHTML(value) {
+
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+async function logout() {
+
+  await supabaseClient.auth.signOut();
+
+  location.reload();
+
+}
+
+
+async function checkSession() {
+
+  const { data } =
+    await supabaseClient.auth.getSession();
+
+
+  if (data.session) {
+
+    document.getElementById("loginBox")
+      .style.display = "none";
+
+    document.getElementById("panel")
+      .style.display = "block";
+
+    loadRequests();
+
+  }
+
+}
+
+
+checkSession();
+
+</script>
+
+</body>
+</html>
