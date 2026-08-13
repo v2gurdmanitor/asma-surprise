@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>برای اسما ❤️</title>
 
   <style>
@@ -16,42 +17,64 @@
       min-height: 100vh;
       font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255,80,130,.16), transparent 30%),
-        radial-gradient(circle at 80% 80%, rgba(180,40,90,.14), transparent 30%),
+        radial-gradient(circle at 20% 20%, rgba(255, 70, 120, .18), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(190, 30, 90, .15), transparent 30%),
         #09070a;
-      color: white;
+      color: #fff;
       overflow-x: hidden;
     }
 
     .hearts {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .heart {
       position: absolute;
       bottom: -50px;
-      font-size: 20px;
-      opacity: .18;
-      animation: float 9s linear infinite;
+      font-size: 22px;
+      opacity: .15;
+      animation: float 10s linear infinite;
     }
 
-    .heart:nth-child(1) { left: 10%; }
-    .heart:nth-child(2) { left: 30%; animation-delay: 2s; }
-    .heart:nth-child(3) { left: 50%; animation-delay: 4s; }
-    .heart:nth-child(4) { left: 70%; animation-delay: 1s; }
-    .heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+    .heart:nth-child(1) {
+      left: 8%;
+      animation-delay: 0s;
+    }
+
+    .heart:nth-child(2) {
+      left: 28%;
+      animation-delay: 2s;
+    }
+
+    .heart:nth-child(3) {
+      left: 50%;
+      animation-delay: 4s;
+    }
+
+    .heart:nth-child(4) {
+      left: 72%;
+      animation-delay: 1s;
+    }
+
+    .heart:nth-child(5) {
+      left: 90%;
+      animation-delay: 3s;
+    }
 
     @keyframes float {
       0% {
         transform: translateY(0) scale(.8);
         opacity: 0;
       }
+
       20% {
-        opacity: .2;
+        opacity: .18;
       }
+
       100% {
         transform: translateY(-110vh) scale(1.4) rotate(25deg);
         opacity: 0;
@@ -63,37 +86,51 @@
       z-index: 2;
       width: min(92%, 520px);
       margin: auto;
-      padding: 50px 0 40px;
+      padding: 55px 0 40px;
     }
 
     .card {
-      padding: 38px 25px;
+      padding: 35px 22px;
       border-radius: 28px;
       text-align: center;
+
       background: rgba(255,255,255,.055);
       border: 1px solid rgba(255,255,255,.09);
-      box-shadow: 0 25px 80px rgba(0,0,0,.5);
+
+      box-shadow:
+        0 25px 80px rgba(0,0,0,.55),
+        inset 0 1px rgba(255,255,255,.05);
+
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .heart-main {
-      font-size: 42px;
-      animation: pulse 1.8s infinite;
+      font-size: 44px;
+      margin-bottom: 10px;
+      animation: pulse 1.8s ease-in-out infinite;
     }
 
     @keyframes pulse {
-      50% { transform: scale(1.15); }
+      0%,100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
     }
 
     .small {
       color: #ff8eae;
       font-size: 14px;
-      margin: 15px 0;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(32px,9vw,52px);
+      font-size: clamp(34px, 9vw, 52px);
       margin-bottom: 20px;
+
       background: linear-gradient(90deg,#fff,#ff8eae);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -103,55 +140,133 @@
       width: 70px;
       height: 1px;
       margin: 25px auto;
-      background: linear-gradient(90deg,transparent,#ff668f,transparent);
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #ff668f,
+        transparent
+      );
     }
 
     .message {
       color: #ddd;
       line-height: 2.1;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .secret {
-      margin-top: 20px;
       color: #999;
       font-size: 13px;
       line-height: 2;
+      margin-top: 20px;
     }
 
-    .address-box {
+    /* Location */
+
+    .location-box {
       margin-top: 30px;
-      padding: 22px;
+      padding: 23px;
+
       border-radius: 22px;
+
       background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,110,150,.12);
+      border: 1px solid rgba(255,110,150,.13);
+    }
+
+    .location-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .location-box h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .location-box p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .location-button {
+      width: 100%;
+      padding: 14px;
+
+      border: none;
+      border-radius: 14px;
+
+      background: linear-gradient(
+        90deg,
+        #ff4778,
+        #ff7298
+      );
+
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .location-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255,71,120,.25);
+    }
+
+    #locationStatus {
+      margin-top: 15px;
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* Address */
+
+    .address-box {
+      margin-top: 20px;
+      padding: 23px;
+
+      border-radius: 22px;
+
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.08);
+
       text-align: right;
     }
 
     .address-box h2 {
       text-align: center;
-      font-size: 20px;
-      margin-bottom: 12px;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
 
     .address-box p {
+      text-align: center;
       color: #aaa;
       font-size: 13px;
       line-height: 2;
-      text-align: center;
       margin-bottom: 18px;
     }
 
     textarea,
     input {
       width: 100%;
+
       padding: 14px;
       margin-bottom: 12px;
-      border: 1px solid rgba(255,255,255,.1);
+
       border-radius: 14px;
-      outline: none;
+      border: 1px solid rgba(255,255,255,.1);
+
       background: rgba(0,0,0,.25);
-      color: white;
+      color: #fff;
+
+      outline: none;
+
       font-family: inherit;
       font-size: 14px;
     }
@@ -161,42 +276,48 @@
       resize: vertical;
     }
 
-    button {
+    textarea::placeholder,
+    input::placeholder {
+      color: #777;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: #ff668f;
+    }
+
+    .submit-button {
       width: 100%;
       padding: 14px;
+
       border: none;
       border-radius: 14px;
-      background: linear-gradient(90deg,#ff4778,#ff7298);
-      color: white;
+
+      background: rgba(255,255,255,.08);
+      color: #ddd;
+
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
+
       cursor: pointer;
     }
 
-    #locationStatus {
-      margin: 15px 0;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.04);
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.8;
-      text-align: center;
-    }
-
     #result {
+      min-height: 20px;
       margin-top: 15px;
-      color: #ff9ab5;
+
       text-align: center;
+      color: #ff9ab5;
       font-size: 13px;
     }
 
     .footer {
-      text-align: center;
       margin-top: 22px;
+      text-align: center;
       color: #666;
       font-size: 11px;
     }
+
   </style>
 </head>
 
@@ -210,27 +331,35 @@
     <div class="heart">♥</div>
   </div>
 
+
   <main class="container">
 
     <section class="card">
 
-      <div class="heart-main">❤️</div>
+      <div class="heart-main">
+        ❤️
+      </div>
 
       <div class="small">
         یه چیز کوچیک، فقط برای تو
       </div>
 
-      <h1>برای اسما</h1>
+      <h1>
+        برای اسما
+      </h1>
 
       <div class="divider"></div>
 
       <p class="message">
         اسما...
         <br><br>
+
         یه چیزی برات در نظر گرفتم.
         <br>
+
         فعلاً نمی‌خوام بدونی چیه،
         <br>
+
         فقط می‌خوام یه کوچولو بهم اعتماد کنی. ❤️
       </p>
 
@@ -240,24 +369,55 @@
         دیگه سورپرایز نیستن...
       </p>
 
-      <div class="address-box">
 
-        <h2>یه کمک کوچیک ❤️</h2>
+      <!-- LOCATION -->
+
+      <div class="location-box">
+
+        <div class="location-icon">
+          📍
+        </div>
+
+        <h2>
+          یه کمک کوچیک
+        </h2>
 
         <p>
           برای اینکه چیزی که برات در نظر گرفتم
           درست به دستت برسه،
-          می‌تونی موقعیتت رو برای تحویل استفاده کنی
-          یا آدرست رو خودت بنویسی.
+          می‌تونی موقعیتت رو برای تحویل بفرستی.
         </p>
 
+        <button
+          class="location-button"
+          onclick="getLocation()"
+        >
+          اجازه می‌دم ❤️
+        </button>
+
         <div id="locationStatus">
-          📍 در حال درخواست موقعیت...
+          موقعیت فقط بعد از اجازه خودت دریافت می‌شود.
         </div>
+
+      </div>
+
+
+      <!-- ADDRESS -->
+
+      <div class="address-box">
+
+        <h2>
+          یا آدرس رو خودت بنویس 📝
+        </h2>
+
+        <p>
+          اگر ترجیح می‌دی، می‌تونی آدرس و
+          شماره تماس رو دستی وارد کنی.
+        </p>
 
         <textarea
           id="address"
-          placeholder="اگر راحت‌تری، آدرس کاملت رو اینجا بنویس..."
+          placeholder="آدرس کامل..."
         ></textarea>
 
         <input
@@ -266,7 +426,10 @@
           placeholder="شماره تماس برای تحویل"
         >
 
-        <button onclick="submitAddress()">
+        <button
+          class="submit-button"
+          onclick="submitForm()"
+        >
           ثبت اطلاعات ❤️
         </button>
 
@@ -276,60 +439,85 @@
 
     </section>
 
+
     <div class="footer">
       ساخته شده با ❤️
     </div>
 
   </main>
 
+
   <script>
 
     let userLocation = null;
 
-    function requestLocation() {
+
+    function getLocation() {
 
       const status =
         document.getElementById("locationStatus");
 
+
       if (!navigator.geolocation) {
+
         status.textContent =
-          "مرورگرت از موقعیت مکانی پشتیبانی نمی‌کند.";
+          "مرورگر شما از Location پشتیبانی نمی‌کند.";
+
         return;
       }
+
+
+      status.textContent =
+        "در حال دریافت موقعیت...";
+
 
       navigator.geolocation.getCurrentPosition(
 
         function(position) {
 
           userLocation = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude
+
+            latitude:
+              position.coords.latitude,
+
+            longitude:
+              position.coords.longitude
+
           };
 
-          status.innerHTML =
-            "📍 موقعیتت با موفقیت دریافت شد ❤️<br>" +
-            "حالا اگر خواستی آدرس متنی هم بنویس.";
-        },
-
-        function(error) {
 
           status.innerHTML =
-            "📍 برای استفاده از موقعیت مکانی، " +
-            "اجازه دسترسی Location را تأیید کن.<br>" +
-            "اگر نمی‌خواهی، می‌توانی آدرس را دستی بنویسی.";
+            "✅ موقعیت با موفقیت دریافت شد ❤️<br>" +
+            "حالا اگر خواستی آدرس رو هم وارد کن.";
+
         },
+
+
+        function() {
+
+          status.innerHTML =
+            "❌ دریافت موقعیت انجام نشد.<br>" +
+            "می‌تونی آدرس رو دستی وارد کنی.";
+
+        },
+
 
         {
+
           enableHighAccuracy: true,
+
           timeout: 10000,
+
           maximumAge: 0
+
         }
 
       );
+
     }
 
 
-    function submitAddress() {
+    function submitForm() {
 
       const address =
         document.getElementById("address").value.trim();
@@ -340,27 +528,32 @@
       const result =
         document.getElementById("result");
 
+
       if (!address && !userLocation) {
+
         result.textContent =
-          "لطفاً موقعیتت رو تأیید کن یا آدرست رو بنویس ❤️";
+          "موقعیت یا آدرس رو وارد کن ❤️";
+
         return;
+
       }
+
 
       if (!phone) {
+
         result.textContent =
           "شماره تماس رو هم وارد کن ❤️";
+
         return;
+
       }
 
+
       result.textContent =
-        "همه‌چی ثبت شد... حالا فقط منتظر بمون ❤️";
+        "همه‌چی آماده شد... ❤️";
+
+
     }
-
-
-    // درخواست موقعیت هنگام باز شدن صفحه
-    window.addEventListener("load", function() {
-      requestLocation();
-    });
 
   </script>
 
