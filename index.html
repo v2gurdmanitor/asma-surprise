@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>برای اسما ❤️</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -15,17 +14,29 @@
       padding: 0;
     }
 
-    body {
-      min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,70,120,.18), transparent 30%),
-        radial-gradient(circle at 80% 80%, rgba(190,30,90,.15), transparent 30%),
-        #09070a;
-      color: #fff;
+    html, body {
+      width: 100%;
+      min-height: 100%;
     }
 
-    .hearts {
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #080609;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* =========================
+       BACKGROUND
+    ========================= */
+
+    .background {
       position: fixed;
       inset: 0;
       overflow: hidden;
@@ -33,498 +44,852 @@
       z-index: 0;
     }
 
-    .heart {
+    .glow {
       position: absolute;
-      bottom: -50px;
-      font-size: 22px;
-      opacity: .15;
-      animation: float 10s linear infinite;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
     }
 
-    .heart:nth-child(1){left:8%}
-    .heart:nth-child(2){left:28%;animation-delay:2s}
-    .heart:nth-child(3){left:50%;animation-delay:4s}
-    .heart:nth-child(4){left:72%;animation-delay:1s}
-    .heart:nth-child(5){left:90%;animation-delay:3s}
+    .glow.one {
+      top: -100px;
+      right: -100px;
+      background: #ff4778;
+    }
 
-    @keyframes float {
+    .glow.two {
+      bottom: -120px;
+      left: -120px;
+      background: #9b174b;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      color: #ff789d;
+      opacity: 0;
+      animation: rise 9s linear infinite;
+    }
+
+    .particle:nth-child(3) { left: 8%; animation-delay: 0s; }
+    .particle:nth-child(4) { left: 20%; animation-delay: 2s; }
+    .particle:nth-child(5) { left: 35%; animation-delay: 4s; }
+    .particle:nth-child(6) { left: 50%; animation-delay: 1s; }
+    .particle:nth-child(7) { left: 65%; animation-delay: 5s; }
+    .particle:nth-child(8) { left: 80%; animation-delay: 3s; }
+    .particle:nth-child(9) { left: 92%; animation-delay: 6s; }
+
+    @keyframes rise {
       0% {
-        transform: translateY(0) scale(.8);
+        transform: translateY(0) scale(.7);
         opacity: 0;
       }
-      20% {
+
+      15% {
         opacity: .18;
       }
+
       100% {
-        transform: translateY(-110vh) scale(1.4) rotate(25deg);
+        transform: translateY(-110vh) scale(1.3);
         opacity: 0;
       }
     }
 
-    .container {
+    /* =========================
+       SCREENS
+    ========================= */
+
+    .screen {
       position: relative;
       z-index: 2;
-      width: min(92%,520px);
-      margin:auto;
-      padding:55px 0 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    .screen.fade-out {
+      opacity: 0;
+      transform: scale(.97);
     }
 
     .card {
-      padding:35px 22px;
-      border-radius:28px;
-      text-align:center;
-      background:rgba(255,255,255,.055);
-      border:1px solid rgba(255,255,255,.09);
-      box-shadow:0 25px 80px rgba(0,0,0,.55);
-      backdrop-filter:blur(18px);
+      width: min(100%, 520px);
+      padding: 38px 24px;
+      border-radius: 30px;
+      text-align: center;
+
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.09);
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.6),
+        inset 0 1px rgba(255,255,255,.05);
+
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* =========================
+       APOLOGY
+    ========================= */
+
+    .apology-heart {
+      font-size: 54px;
+      display: inline-block;
+      animation: sadPulse 2s ease-in-out infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes sadPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .apology-title {
+      font-size: clamp(30px, 8vw, 44px);
+      margin-bottom: 22px;
+
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #ff91ad
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing {
+      min-height: 245px;
+      color: #ddd;
+      line-height: 2.15;
+      font-size: 15px;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: appear 1s forwards;
+    }
+
+    .line:nth-child(1) { animation-delay: .5s; }
+    .line:nth-child(2) { animation-delay: 1.5s; }
+    .line:nth-child(3) { animation-delay: 2.7s; }
+    .line:nth-child(4) { animation-delay: 3.9s; }
+    .line:nth-child(5) { animation-delay: 5.1s; }
+
+    @keyframes appear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sorry-button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+
+      border: 0;
+      border-radius: 16px;
+
+      color: white;
+      font-size: 15px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #ff4778,
+          #ff7298
+        );
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 30px rgba(255,71,120,.18);
+
+      transition: .3s;
+    }
+
+    .sorry-button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .main-screen {
+      align-items: flex-start;
+      padding-top: 55px;
+      padding-bottom: 50px;
     }
 
     .heart-main {
-      font-size:44px;
-      animation:pulse 1.8s ease-in-out infinite;
+      font-size: 45px;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
     }
 
     @keyframes pulse {
-      50% { transform:scale(1.15); }
+      50% {
+        transform: scale(1.15);
+      }
     }
 
     .small {
-      color:#ff8eae;
-      font-size:14px;
-      margin:15px 0 12px;
+      color: #ff8eae;
+      font-size: 14px;
+      margin: 14px 0;
     }
 
     h1 {
-      font-size:clamp(34px,9vw,52px);
-      margin-bottom:20px;
-      background:linear-gradient(90deg,#fff,#ff8eae);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
+      font-size: clamp(35px, 9vw, 52px);
+      margin-bottom: 20px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #fff,
+          #ff8eae
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .divider {
-      width:70px;
-      height:1px;
-      margin:25px auto;
-      background:linear-gradient(
-        90deg,
-        transparent,
-        #ff668f,
-        transparent
-      );
+      width: 70px;
+      height: 1px;
+      margin: 25px auto;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          #ff668f,
+          transparent
+        );
     }
 
     .message {
-      color:#ddd;
-      line-height:2.1;
-      font-size:15px;
+      color: #ddd;
+      line-height: 2.1;
+      font-size: 15px;
     }
 
     .secret {
-      color:#999;
-      font-size:13px;
-      line-height:2;
-      margin-top:20px;
+      color: #999;
+      font-size: 13px;
+      line-height: 2;
+      margin-top: 20px;
     }
 
+    /* =========================
+       BOX
+    ========================= */
+
     .box {
-      margin-top:30px;
-      padding:23px;
-      border-radius:22px;
-      background:rgba(255,255,255,.035);
-      border:1px solid rgba(255,110,150,.13);
+      margin-top: 30px;
+      padding: 23px;
+
+      border-radius: 22px;
+
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,110,150,.13);
     }
 
     .box h2 {
-      font-size:19px;
-      margin-bottom:10px;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
 
     .box p {
-      color:#aaa;
-      font-size:13px;
-      line-height:2;
-      margin-bottom:18px;
-    }
-
-    button,
-    textarea,
-    input {
-      font-family:inherit;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 18px;
     }
 
     button {
-      width:100%;
-      padding:14px;
-      border:0;
-      border-radius:14px;
-      cursor:pointer;
-      color:#fff;
-      font-size:15px;
+      font-family: inherit;
+    }
+
+    .location-button,
+    .submit-button {
+      width: 100%;
+      padding: 14px;
+
+      border: 0;
+      border-radius: 14px;
+
+      color: white;
+      font-size: 15px;
+
+      cursor: pointer;
     }
 
     .location-button {
-      background:linear-gradient(90deg,#ff4778,#ff7298);
+      background:
+        linear-gradient(
+          90deg,
+          #ff4778,
+          #ff7298
+        );
     }
 
     .submit-button {
-      background:rgba(255,255,255,.09);
-      margin-top:5px;
+      background: rgba(255,255,255,.09);
+      margin-top: 5px;
     }
 
     button:disabled {
-      opacity:.5;
-      cursor:not-allowed;
+      opacity: .5;
+      cursor: not-allowed;
     }
 
     textarea,
     input {
-      width:100%;
-      padding:14px;
-      margin-bottom:12px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.1);
-      background:rgba(0,0,0,.25);
-      color:white;
-      outline:none;
-      font-size:14px;
+      width: 100%;
+
+      padding: 14px;
+      margin-bottom: 12px;
+
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+
+      background: rgba(0,0,0,.25);
+      color: white;
+
+      outline: none;
+
+      font-size: 14px;
     }
 
     textarea {
-      height:110px;
-      resize:vertical;
+      height: 110px;
+      resize: vertical;
     }
 
     textarea::placeholder,
     input::placeholder {
-      color:#777;
+      color: #777;
     }
 
     textarea:focus,
     input:focus {
-      border-color:#ff668f;
+      border-color: #ff668f;
     }
 
     #locationStatus,
     #result {
-      margin-top:14px;
-      font-size:12px;
-      line-height:1.8;
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.8;
     }
 
     #locationStatus {
-      color:#aaa;
+      color: #aaa;
     }
 
     #result {
-      color:#ff9ab5;
+      color: #ff9ab5;
     }
 
     .footer {
-      margin-top:22px;
-      text-align:center;
-      color:#666;
-      font-size:11px;
+      margin-top: 22px;
+      color: #666;
+      font-size: 11px;
     }
   </style>
 </head>
 
 <body>
 
-<div class="hearts">
-  <div class="heart">♥</div>
-  <div class="heart">♡</div>
-  <div class="heart">♥</div>
-  <div class="heart">♡</div>
-  <div class="heart">♥</div>
-</div>
+  <!-- BACKGROUND -->
 
-<main class="container">
+  <div class="background">
 
-<section class="card">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
 
-  <div class="heart-main">❤️</div>
+    <div class="particle">♥</div>
+    <div class="particle">♡</div>
+    <div class="particle">♥</div>
+    <div class="particle">♡</div>
+    <div class="particle">♥</div>
+    <div class="particle">♡</div>
+    <div class="particle">♥</div>
 
-  <div class="small">
-    یه چیز کوچیک، فقط برای تو
   </div>
 
-  <h1>برای اسما</h1>
 
-  <div class="divider"></div>
+  <!-- =========================
+       APOLOGY SCREEN
+  ========================= -->
 
-  <p class="message">
-    اسما...
-    <br><br>
-    یه چیزی برات در نظر گرفتم.
-    <br>
-    فعلاً نمی‌خوام بدونی چیه،
-    <br>
-    فقط می‌خوام یه کوچولو بهم اعتماد کنی. ❤️
-  </p>
+  <section
+    id="apologyScreen"
+    class="screen">
 
-  <p class="secret">
-    بعضی سورپرایزا وقتی از قبل بدونی،
-    <br>
-    دیگه سورپرایز نیستن...
-  </p>
+    <div class="card">
 
+      <div class="apology-heart">
+        🥺❤️
+      </div>
 
-  <!-- LOCATION -->
+      <h1 class="apology-title">
+        اسما...
+      </h1>
 
-  <div class="box">
+      <div class="typing">
 
-    <h2>📍 موقعیت برای تحویل</h2>
+        <p class="line">
+          می‌دونم ازم ناراحتی...
+        </p>
 
-    <p>
-      اگر راحتی، اجازه بده موقعیتت رو برای
-      تحویل درست سورپرایز دریافت کنیم.
-      <br>
-      فقط بعد از تأیید خودت دریافت می‌شود.
-    </p>
+        <br>
 
-    <button
-      id="locationButton"
-      class="location-button"
-      onclick="getLocation()">
-      اجازه می‌دم ❤️
-    </button>
+        <p class="line">
+          شاید چیزی که گفتم یا کاری که کردم،
+          بیشتر از چیزی که فکر می‌کردم دلت رو شکسته.
+        </p>
 
-    <div id="locationStatus">
-      هنوز موقعیتی ثبت نشده.
+        <br>
+
+        <p class="line">
+          نمی‌خوام با دلیل و منطق از خودم دفاع کنم؛
+          فقط می‌خوام بدونی که واقعاً از ناراحت کردنت ناراحتم.
+        </p>
+
+        <br>
+
+        <p class="line">
+          اگه می‌شد برگردم عقب،
+          خیلی چیزها رو جور دیگه‌ای انجام می‌دادم.
+        </p>
+
+        <br>
+
+        <p class="line">
+          <strong>
+            ببخش منو... ❤️
+          </strong>
+        </p>
+
+      </div>
+
+      <button
+        class="sorry-button"
+        onclick="openMain()">
+
+        یه لحظه دیگه بمون... 🥺❤️
+
+      </button>
+
     </div>
 
-  </div>
+  </section>
 
 
-  <!-- ADDRESS -->
+  <!-- =========================
+       MAIN SCREEN
+  ========================= -->
 
-  <div class="box">
+  <section
+    id="mainScreen"
+    class="screen main-screen hidden">
 
-    <h2>📝 یا آدرس رو خودت بنویس</h2>
+    <div class="card">
 
-    <p>
-      اگر ترجیح می‌دی، می‌تونی آدرس رو
-      دستی وارد کنی.
-    </p>
+      <div class="heart-main">
+        ❤️
+      </div>
 
-    <textarea
-      id="address"
-      placeholder="آدرس کامل..."
-    ></textarea>
+      <div class="small">
+        یه چیز کوچیک، فقط برای تو
+      </div>
 
-    <input
-      id="phone"
-      type="tel"
-      placeholder="شماره تماس برای تحویل"
-    >
+      <h1>
+        برای اسما
+      </h1>
 
-    <button
-      id="submitButton"
-      class="submit-button"
-      onclick="submitForm()">
-      ثبت اطلاعات ❤️
-    </button>
+      <div class="divider"></div>
 
-    <div id="result"></div>
+      <p class="message">
 
-  </div>
+        اسما...
+        <br><br>
 
-</section>
+        یه چیزی برات در نظر گرفتم.
+        <br>
 
-<div class="footer">
-  ساخته شده با ❤️
-</div>
+        فعلاً نمی‌خوام بدونی چیه،
+        <br>
 
-</main>
+        فقط می‌خوام یه کوچولو بهم اعتماد کنی. ❤️
 
+      </p>
 
-<script>
+      <p class="secret">
 
-const SUPABASE_URL =
-  "https://uccavlkbjdynkwguqsbq.supabase.co";
+        بعضی سورپرایزا وقتی از قبل بدونی،
+        <br>
+        دیگه سورپرایز نیستن...
 
-const SUPABASE_KEY =
-  "sb_publishable_qY1451Z7GdCE-dth_cl8uw_D7BNSyoC";
-
-const supabaseClient =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+      </p>
 
 
-let userLocation = null;
+      <!-- LOCATION -->
+
+      <div class="box">
+
+        <h2>
+          📍 یه کمک کوچیک
+        </h2>
+
+        <p>
+
+          برای اینکه چیزی که برات در نظر گرفتم
+          درست به دستت برسه،
+          می‌تونی موقعیتت رو برای تحویل بفرستی.
+
+          <br>
+
+          موقعیت فقط بعد از تأیید خودت دریافت می‌شود.
+
+        </p>
+
+        <button
+          id="locationButton"
+          class="location-button"
+          onclick="getLocation()">
+
+          اجازه می‌دم ❤️
+
+        </button>
+
+        <div id="locationStatus">
+
+          هنوز موقعیتی ثبت نشده.
+
+        </div>
+
+      </div>
 
 
-/* LOCATION */
+      <!-- ADDRESS -->
 
-function getLocation() {
+      <div class="box">
 
-  const status =
-    document.getElementById("locationStatus");
+        <h2>
+          📝 یا آدرس رو خودت بنویس
+        </h2>
 
-  const button =
-    document.getElementById("locationButton");
+        <p>
 
+          اگر ترجیح می‌دی،
+          می‌تونی آدرس و شماره تماس رو دستی وارد کنی.
 
-  if (!navigator.geolocation) {
+        </p>
 
-    status.textContent =
-      "مرورگر شما از موقعیت مکانی پشتیبانی نمی‌کند.";
+        <textarea
+          id="address"
+          placeholder="آدرس کامل..."></textarea>
 
-    return;
-  }
+        <input
+          id="phone"
+          type="tel"
+          placeholder="شماره تماس برای تحویل">
 
+        <button
+          id="submitButton"
+          class="submit-button"
+          onclick="submitForm()">
 
-  status.textContent =
-    "در حال دریافت موقعیت...";
+          ثبت اطلاعات ❤️
 
+        </button>
 
-  navigator.geolocation.getCurrentPosition(
+        <div id="result"></div>
 
-    function(position) {
+      </div>
 
-      userLocation = {
+      <div class="footer">
+        ساخته شده با ❤️
+      </div>
 
-        latitude:
-          position.coords.latitude,
+    </div>
 
-        longitude:
-          position.coords.longitude
-
-      };
-
-
-      button.textContent =
-        "✅ موقعیت دریافت شد";
-
-      button.disabled = true;
-
-
-      status.innerHTML =
-        "موقعیت با موفقیت دریافت شد ❤️<br>" +
-        "حالا اطلاعات رو ثبت کن.";
-
-    },
+  </section>
 
 
-    function() {
+  <script>
 
-      status.innerHTML =
-        "موقعیت دریافت نشد.<br>" +
-        "می‌تونی آدرس رو دستی وارد کنی.";
+    /* =========================
+       SUPABASE
+    ========================= */
 
-    },
+    const SUPABASE_URL =
+      "https://uccavlkbjdynkwguqsbq.supabase.co";
 
-    {
+    const SUPABASE_KEY =
+      "sb_publishable_qY1451Z7GdCE-dth_cl8uw_D7BNSyoC";
 
-      enableHighAccuracy:true,
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
 
-      timeout:10000,
 
-      maximumAge:0
+    let userLocation = null;
+
+
+    /* =========================
+       OPEN MAIN
+    ========================= */
+
+    function openMain() {
+
+      const apology =
+        document.getElementById(
+          "apologyScreen"
+        );
+
+      const main =
+        document.getElementById(
+          "mainScreen"
+        );
+
+
+      apology.classList.add("fade-out");
+
+
+      setTimeout(() => {
+
+        apology.classList.add("hidden");
+
+        main.classList.remove("hidden");
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }, 800);
 
     }
 
-  );
 
-}
+    /* =========================
+       LOCATION
+    ========================= */
 
+    function getLocation() {
 
-/* SUBMIT */
+      const status =
+        document.getElementById(
+          "locationStatus"
+        );
 
-async function submitForm() {
-
-  const address =
-    document.getElementById("address")
-      .value.trim();
-
-  const phone =
-    document.getElementById("phone")
-      .value.trim();
-
-  const result =
-    document.getElementById("result");
-
-  const button =
-    document.getElementById("submitButton");
+      const button =
+        document.getElementById(
+          "locationButton"
+        );
 
 
-  if (!address && !userLocation) {
+      if (!navigator.geolocation) {
 
-    result.textContent =
-      "لطفاً موقعیتت رو تأیید کن یا آدرست رو بنویس ❤️";
+        status.textContent =
+          "مرورگر شما از Location پشتیبانی نمی‌کند.";
 
-    return;
-  }
+        return;
 
-
-  if (!phone) {
-
-    result.textContent =
-      "شماره تماس رو وارد کن ❤️";
-
-    return;
-  }
+      }
 
 
-  button.disabled = true;
-
-  result.textContent =
-    "در حال ثبت اطلاعات...";
+      status.textContent =
+        "در حال دریافت موقعیت...";
 
 
-  const { error } =
-    await supabaseClient
-      .from("surprise_requests")
-      .insert({
+      navigator.geolocation.getCurrentPosition(
 
-        address:
-          address || null,
+        function(position) {
 
-        phone:
-          phone,
+          userLocation = {
 
-        latitude:
-          userLocation
-            ? userLocation.latitude
-            : null,
+            latitude:
+              position.coords.latitude,
 
-        longitude:
-          userLocation
-            ? userLocation.longitude
-            : null,
+            longitude:
+              position.coords.longitude
 
-        location_shared:
-          userLocation !== null
-
-      });
+          };
 
 
-  if (error) {
+          button.textContent =
+            "✅ موقعیت دریافت شد";
 
-    console.error(error);
-
-    result.textContent =
-      "ثبت اطلاعات انجام نشد. دوباره امتحان کن.";
-
-    button.disabled = false;
-
-    return;
-  }
+          button.disabled = true;
 
 
-  result.innerHTML =
-    "همه‌چی ثبت شد ❤️<br>" +
-    "حالا فقط منتظر بمون...";
+          status.innerHTML =
+            "موقعیت با موفقیت دریافت شد ❤️<br>" +
+            "حالا اطلاعات رو ثبت کن.";
 
-  button.textContent =
-    "ثبت شد ❤️";
+        },
 
-}
 
-</script>
+        function() {
+
+          status.innerHTML =
+            "موقعیت دریافت نشد.<br>" +
+            "می‌تونی آدرس رو دستی وارد کنی.";
+
+        },
+
+        {
+
+          enableHighAccuracy: true,
+
+          timeout: 10000,
+
+          maximumAge: 0
+
+        }
+
+      );
+
+    }
+
+
+    /* =========================
+       SUBMIT
+    ========================= */
+
+    async function submitForm() {
+
+      const address =
+        document
+          .getElementById("address")
+          .value
+          .trim();
+
+
+      const phone =
+        document
+          .getElementById("phone")
+          .value
+          .trim();
+
+
+      const result =
+        document.getElementById(
+          "result"
+        );
+
+
+      const button =
+        document.getElementById(
+          "submitButton"
+        );
+
+
+      if (!address && !userLocation) {
+
+        result.textContent =
+          "لطفاً موقعیتت رو تأیید کن یا آدرست رو بنویس ❤️";
+
+        return;
+
+      }
+
+
+      if (!phone) {
+
+        result.textContent =
+          "شماره تماس رو وارد کن ❤️";
+
+        return;
+
+      }
+
+
+      button.disabled = true;
+
+      result.textContent =
+        "در حال ثبت اطلاعات...";
+
+
+      const { error } =
+        await supabaseClient
+          .from("surprise_requests")
+          .insert({
+
+            address:
+              address || null,
+
+            phone:
+              phone,
+
+            latitude:
+              userLocation
+                ? userLocation.latitude
+                : null,
+
+            longitude:
+              userLocation
+                ? userLocation.longitude
+                : null,
+
+            location_shared:
+              userLocation !== null
+
+          });
+
+
+      if (error) {
+
+        console.error(error);
+
+        result.textContent =
+          "ثبت اطلاعات انجام نشد. دوباره امتحان کن.";
+
+        button.disabled = false;
+
+        return;
+
+      }
+
+
+      result.innerHTML =
+        "همه‌چی ثبت شد ❤️<br>" +
+        "حالا فقط منتظر بمون...";
+
+
+      button.textContent =
+        "ثبت شد ❤️";
+
+    }
+
+  </script>
 
 </body>
 </html>
