@@ -6,6 +6,8 @@
 
   <title>برای اسما ❤️</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -17,11 +19,10 @@
       min-height: 100vh;
       font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 70, 120, .18), transparent 30%),
-        radial-gradient(circle at 80% 80%, rgba(190, 30, 90, .15), transparent 30%),
+        radial-gradient(circle at 20% 20%, rgba(255,70,120,.18), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(190,30,90,.15), transparent 30%),
         #09070a;
       color: #fff;
-      overflow-x: hidden;
     }
 
     .hearts {
@@ -40,41 +41,20 @@
       animation: float 10s linear infinite;
     }
 
-    .heart:nth-child(1) {
-      left: 8%;
-      animation-delay: 0s;
-    }
-
-    .heart:nth-child(2) {
-      left: 28%;
-      animation-delay: 2s;
-    }
-
-    .heart:nth-child(3) {
-      left: 50%;
-      animation-delay: 4s;
-    }
-
-    .heart:nth-child(4) {
-      left: 72%;
-      animation-delay: 1s;
-    }
-
-    .heart:nth-child(5) {
-      left: 90%;
-      animation-delay: 3s;
-    }
+    .heart:nth-child(1){left:8%}
+    .heart:nth-child(2){left:28%;animation-delay:2s}
+    .heart:nth-child(3){left:50%;animation-delay:4s}
+    .heart:nth-child(4){left:72%;animation-delay:1s}
+    .heart:nth-child(5){left:90%;animation-delay:3s}
 
     @keyframes float {
       0% {
         transform: translateY(0) scale(.8);
         opacity: 0;
       }
-
       20% {
         opacity: .18;
       }
-
       100% {
         transform: translateY(-110vh) scale(1.4) rotate(25deg);
         opacity: 0;
@@ -84,64 +64,49 @@
     .container {
       position: relative;
       z-index: 2;
-      width: min(92%, 520px);
-      margin: auto;
-      padding: 55px 0 40px;
+      width: min(92%,520px);
+      margin:auto;
+      padding:55px 0 40px;
     }
 
     .card {
-      padding: 35px 22px;
-      border-radius: 28px;
-      text-align: center;
-
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.09);
-
-      box-shadow:
-        0 25px 80px rgba(0,0,0,.55),
-        inset 0 1px rgba(255,255,255,.05);
-
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      padding:35px 22px;
+      border-radius:28px;
+      text-align:center;
+      background:rgba(255,255,255,.055);
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:0 25px 80px rgba(0,0,0,.55);
+      backdrop-filter:blur(18px);
     }
 
     .heart-main {
-      font-size: 44px;
-      margin-bottom: 10px;
-      animation: pulse 1.8s ease-in-out infinite;
+      font-size:44px;
+      animation:pulse 1.8s ease-in-out infinite;
     }
 
     @keyframes pulse {
-      0%,100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.15);
-      }
+      50% { transform:scale(1.15); }
     }
 
     .small {
-      color: #ff8eae;
-      font-size: 14px;
-      margin-bottom: 12px;
+      color:#ff8eae;
+      font-size:14px;
+      margin:15px 0 12px;
     }
 
     h1 {
-      font-size: clamp(34px, 9vw, 52px);
-      margin-bottom: 20px;
-
-      background: linear-gradient(90deg,#fff,#ff8eae);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size:clamp(34px,9vw,52px);
+      margin-bottom:20px;
+      background:linear-gradient(90deg,#fff,#ff8eae);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
     }
 
     .divider {
-      width: 70px;
-      height: 1px;
-      margin: 25px auto;
-
-      background: linear-gradient(
+      width:70px;
+      height:1px;
+      margin:25px auto;
+      background:linear-gradient(
         90deg,
         transparent,
         #ff668f,
@@ -150,412 +115,416 @@
     }
 
     .message {
-      color: #ddd;
-      line-height: 2.1;
-      font-size: 15px;
+      color:#ddd;
+      line-height:2.1;
+      font-size:15px;
     }
 
     .secret {
-      color: #999;
-      font-size: 13px;
-      line-height: 2;
-      margin-top: 20px;
+      color:#999;
+      font-size:13px;
+      line-height:2;
+      margin-top:20px;
     }
 
-    /* Location */
-
-    .location-box {
-      margin-top: 30px;
-      padding: 23px;
-
-      border-radius: 22px;
-
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,110,150,.13);
+    .box {
+      margin-top:30px;
+      padding:23px;
+      border-radius:22px;
+      background:rgba(255,255,255,.035);
+      border:1px solid rgba(255,110,150,.13);
     }
 
-    .location-icon {
-      font-size: 32px;
-      margin-bottom: 10px;
+    .box h2 {
+      font-size:19px;
+      margin-bottom:10px;
     }
 
-    .location-box h2 {
-      font-size: 19px;
-      margin-bottom: 10px;
+    .box p {
+      color:#aaa;
+      font-size:13px;
+      line-height:2;
+      margin-bottom:18px;
     }
 
-    .location-box p {
-      color: #aaa;
-      font-size: 13px;
-      line-height: 2;
-      margin-bottom: 18px;
+    button,
+    textarea,
+    input {
+      font-family:inherit;
+    }
+
+    button {
+      width:100%;
+      padding:14px;
+      border:0;
+      border-radius:14px;
+      cursor:pointer;
+      color:#fff;
+      font-size:15px;
     }
 
     .location-button {
-      width: 100%;
-      padding: 14px;
-
-      border: none;
-      border-radius: 14px;
-
-      background: linear-gradient(
-        90deg,
-        #ff4778,
-        #ff7298
-      );
-
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-
-      cursor: pointer;
-      transition: .25s;
+      background:linear-gradient(90deg,#ff4778,#ff7298);
     }
 
-    .location-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(255,71,120,.25);
+    .submit-button {
+      background:rgba(255,255,255,.09);
+      margin-top:5px;
     }
 
-    #locationStatus {
-      margin-top: 15px;
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    /* Address */
-
-    .address-box {
-      margin-top: 20px;
-      padding: 23px;
-
-      border-radius: 22px;
-
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.08);
-
-      text-align: right;
-    }
-
-    .address-box h2 {
-      text-align: center;
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .address-box p {
-      text-align: center;
-      color: #aaa;
-      font-size: 13px;
-      line-height: 2;
-      margin-bottom: 18px;
+    button:disabled {
+      opacity:.5;
+      cursor:not-allowed;
     }
 
     textarea,
     input {
-      width: 100%;
-
-      padding: 14px;
-      margin-bottom: 12px;
-
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.1);
-
-      background: rgba(0,0,0,.25);
-      color: #fff;
-
-      outline: none;
-
-      font-family: inherit;
-      font-size: 14px;
+      width:100%;
+      padding:14px;
+      margin-bottom:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(0,0,0,.25);
+      color:white;
+      outline:none;
+      font-size:14px;
     }
 
     textarea {
-      height: 110px;
-      resize: vertical;
+      height:110px;
+      resize:vertical;
     }
 
     textarea::placeholder,
     input::placeholder {
-      color: #777;
+      color:#777;
     }
 
     textarea:focus,
     input:focus {
-      border-color: #ff668f;
+      border-color:#ff668f;
     }
 
-    .submit-button {
-      width: 100%;
-      padding: 14px;
+    #locationStatus,
+    #result {
+      margin-top:14px;
+      font-size:12px;
+      line-height:1.8;
+    }
 
-      border: none;
-      border-radius: 14px;
-
-      background: rgba(255,255,255,.08);
-      color: #ddd;
-
-      font-family: inherit;
-      font-size: 14px;
-
-      cursor: pointer;
+    #locationStatus {
+      color:#aaa;
     }
 
     #result {
-      min-height: 20px;
-      margin-top: 15px;
-
-      text-align: center;
-      color: #ff9ab5;
-      font-size: 13px;
+      color:#ff9ab5;
     }
 
     .footer {
-      margin-top: 22px;
-      text-align: center;
-      color: #666;
-      font-size: 11px;
+      margin-top:22px;
+      text-align:center;
+      color:#666;
+      font-size:11px;
     }
-
   </style>
 </head>
 
 <body>
 
-  <div class="hearts">
-    <div class="heart">♥</div>
-    <div class="heart">♡</div>
-    <div class="heart">♥</div>
-    <div class="heart">♡</div>
-    <div class="heart">♥</div>
+<div class="hearts">
+  <div class="heart">♥</div>
+  <div class="heart">♡</div>
+  <div class="heart">♥</div>
+  <div class="heart">♡</div>
+  <div class="heart">♥</div>
+</div>
+
+<main class="container">
+
+<section class="card">
+
+  <div class="heart-main">❤️</div>
+
+  <div class="small">
+    یه چیز کوچیک، فقط برای تو
+  </div>
+
+  <h1>برای اسما</h1>
+
+  <div class="divider"></div>
+
+  <p class="message">
+    اسما...
+    <br><br>
+    یه چیزی برات در نظر گرفتم.
+    <br>
+    فعلاً نمی‌خوام بدونی چیه،
+    <br>
+    فقط می‌خوام یه کوچولو بهم اعتماد کنی. ❤️
+  </p>
+
+  <p class="secret">
+    بعضی سورپرایزا وقتی از قبل بدونی،
+    <br>
+    دیگه سورپرایز نیستن...
+  </p>
+
+
+  <!-- LOCATION -->
+
+  <div class="box">
+
+    <h2>📍 موقعیت برای تحویل</h2>
+
+    <p>
+      اگر راحتی، اجازه بده موقعیتت رو برای
+      تحویل درست سورپرایز دریافت کنیم.
+      <br>
+      فقط بعد از تأیید خودت دریافت می‌شود.
+    </p>
+
+    <button
+      id="locationButton"
+      class="location-button"
+      onclick="getLocation()">
+      اجازه می‌دم ❤️
+    </button>
+
+    <div id="locationStatus">
+      هنوز موقعیتی ثبت نشده.
+    </div>
+
   </div>
 
 
-  <main class="container">
+  <!-- ADDRESS -->
 
-    <section class="card">
+  <div class="box">
 
-      <div class="heart-main">
-        ❤️
-      </div>
+    <h2>📝 یا آدرس رو خودت بنویس</h2>
 
-      <div class="small">
-        یه چیز کوچیک، فقط برای تو
-      </div>
+    <p>
+      اگر ترجیح می‌دی، می‌تونی آدرس رو
+      دستی وارد کنی.
+    </p>
 
-      <h1>
-        برای اسما
-      </h1>
+    <textarea
+      id="address"
+      placeholder="آدرس کامل..."
+    ></textarea>
 
-      <div class="divider"></div>
+    <input
+      id="phone"
+      type="tel"
+      placeholder="شماره تماس برای تحویل"
+    >
 
-      <p class="message">
-        اسما...
-        <br><br>
+    <button
+      id="submitButton"
+      class="submit-button"
+      onclick="submitForm()">
+      ثبت اطلاعات ❤️
+    </button>
 
-        یه چیزی برات در نظر گرفتم.
-        <br>
+    <div id="result"></div>
 
-        فعلاً نمی‌خوام بدونی چیه،
-        <br>
+  </div>
 
-        فقط می‌خوام یه کوچولو بهم اعتماد کنی. ❤️
-      </p>
+</section>
 
-      <p class="secret">
-        بعضی سورپرایزا وقتی از قبل بدونی،
-        <br>
-        دیگه سورپرایز نیستن...
-      </p>
+<div class="footer">
+  ساخته شده با ❤️
+</div>
 
+</main>
 
-      <!-- LOCATION -->
 
-      <div class="location-box">
+<script>
 
-        <div class="location-icon">
-          📍
-        </div>
+const SUPABASE_URL =
+  "https://uccavlkbjdynkwguqsbq.supabase.co";
 
-        <h2>
-          یه کمک کوچیک
-        </h2>
+const SUPABASE_KEY =
+  "sb_publishable_qY1451Z7GdCE-dth_cl8uw_D7BNSyoC";
 
-        <p>
-          برای اینکه چیزی که برات در نظر گرفتم
-          درست به دستت برسه،
-          می‌تونی موقعیتت رو برای تحویل بفرستی.
-        </p>
+const supabaseClient =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-        <button
-          class="location-button"
-          onclick="getLocation()"
-        >
-          اجازه می‌دم ❤️
-        </button>
 
-        <div id="locationStatus">
-          موقعیت فقط بعد از اجازه خودت دریافت می‌شود.
-        </div>
+let userLocation = null;
 
-      </div>
 
+/* LOCATION */
 
-      <!-- ADDRESS -->
+function getLocation() {
 
-      <div class="address-box">
+  const status =
+    document.getElementById("locationStatus");
 
-        <h2>
-          یا آدرس رو خودت بنویس 📝
-        </h2>
+  const button =
+    document.getElementById("locationButton");
 
-        <p>
-          اگر ترجیح می‌دی، می‌تونی آدرس و
-          شماره تماس رو دستی وارد کنی.
-        </p>
 
-        <textarea
-          id="address"
-          placeholder="آدرس کامل..."
-        ></textarea>
+  if (!navigator.geolocation) {
 
-        <input
-          id="phone"
-          type="tel"
-          placeholder="شماره تماس برای تحویل"
-        >
+    status.textContent =
+      "مرورگر شما از موقعیت مکانی پشتیبانی نمی‌کند.";
 
-        <button
-          class="submit-button"
-          onclick="submitForm()"
-        >
-          ثبت اطلاعات ❤️
-        </button>
+    return;
+  }
 
-        <div id="result"></div>
 
-      </div>
+  status.textContent =
+    "در حال دریافت موقعیت...";
 
-    </section>
 
+  navigator.geolocation.getCurrentPosition(
 
-    <div class="footer">
-      ساخته شده با ❤️
-    </div>
+    function(position) {
 
-  </main>
+      userLocation = {
 
+        latitude:
+          position.coords.latitude,
 
-  <script>
+        longitude:
+          position.coords.longitude
 
-    let userLocation = null;
+      };
 
 
-    function getLocation() {
+      button.textContent =
+        "✅ موقعیت دریافت شد";
 
-      const status =
-        document.getElementById("locationStatus");
+      button.disabled = true;
 
 
-      if (!navigator.geolocation) {
+      status.innerHTML =
+        "موقعیت با موفقیت دریافت شد ❤️<br>" +
+        "حالا اطلاعات رو ثبت کن.";
 
-        status.textContent =
-          "مرورگر شما از Location پشتیبانی نمی‌کند.";
+    },
 
-        return;
-      }
 
+    function() {
 
-      status.textContent =
-        "در حال دریافت موقعیت...";
+      status.innerHTML =
+        "موقعیت دریافت نشد.<br>" +
+        "می‌تونی آدرس رو دستی وارد کنی.";
 
+    },
 
-      navigator.geolocation.getCurrentPosition(
+    {
 
-        function(position) {
+      enableHighAccuracy:true,
 
-          userLocation = {
+      timeout:10000,
 
-            latitude:
-              position.coords.latitude,
-
-            longitude:
-              position.coords.longitude
-
-          };
-
-
-          status.innerHTML =
-            "✅ موقعیت با موفقیت دریافت شد ❤️<br>" +
-            "حالا اگر خواستی آدرس رو هم وارد کن.";
-
-        },
-
-
-        function() {
-
-          status.innerHTML =
-            "❌ دریافت موقعیت انجام نشد.<br>" +
-            "می‌تونی آدرس رو دستی وارد کنی.";
-
-        },
-
-
-        {
-
-          enableHighAccuracy: true,
-
-          timeout: 10000,
-
-          maximumAge: 0
-
-        }
-
-      );
+      maximumAge:0
 
     }
 
+  );
 
-    function submitForm() {
-
-      const address =
-        document.getElementById("address").value.trim();
-
-      const phone =
-        document.getElementById("phone").value.trim();
-
-      const result =
-        document.getElementById("result");
+}
 
 
-      if (!address && !userLocation) {
+/* SUBMIT */
 
-        result.textContent =
-          "موقعیت یا آدرس رو وارد کن ❤️";
+async function submitForm() {
 
-        return;
+  const address =
+    document.getElementById("address")
+      .value.trim();
 
-      }
+  const phone =
+    document.getElementById("phone")
+      .value.trim();
 
+  const result =
+    document.getElementById("result");
 
-      if (!phone) {
-
-        result.textContent =
-          "شماره تماس رو هم وارد کن ❤️";
-
-        return;
-
-      }
-
-
-      result.textContent =
-        "همه‌چی آماده شد... ❤️";
+  const button =
+    document.getElementById("submitButton");
 
 
-    }
+  if (!address && !userLocation) {
 
-  </script>
+    result.textContent =
+      "لطفاً موقعیتت رو تأیید کن یا آدرست رو بنویس ❤️";
+
+    return;
+  }
+
+
+  if (!phone) {
+
+    result.textContent =
+      "شماره تماس رو وارد کن ❤️";
+
+    return;
+  }
+
+
+  button.disabled = true;
+
+  result.textContent =
+    "در حال ثبت اطلاعات...";
+
+
+  const { error } =
+    await supabaseClient
+      .from("surprise_requests")
+      .insert({
+
+        address:
+          address || null,
+
+        phone:
+          phone,
+
+        latitude:
+          userLocation
+            ? userLocation.latitude
+            : null,
+
+        longitude:
+          userLocation
+            ? userLocation.longitude
+            : null,
+
+        location_shared:
+          userLocation !== null
+
+      });
+
+
+  if (error) {
+
+    console.error(error);
+
+    result.textContent =
+      "ثبت اطلاعات انجام نشد. دوباره امتحان کن.";
+
+    button.disabled = false;
+
+    return;
+  }
+
+
+  result.innerHTML =
+    "همه‌چی ثبت شد ❤️<br>" +
+    "حالا فقط منتظر بمون...";
+
+  button.textContent =
+    "ثبت شد ❤️";
+
+}
+
+</script>
 
 </body>
 </html>
